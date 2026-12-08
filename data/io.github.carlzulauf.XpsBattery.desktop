@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=XPS Battery
+GenericName=Battery Charge Mode
+Comment=Dell XPS battery charge mode and charge history
+Exec=xps-battery-gui
+Icon=io.github.carlzulauf.XpsBattery
+Terminal=false
+Categories=GTK;GNOME;Settings;HardwareSettings;
+Keywords=battery;charge;power;dell;xps;threshold;
+StartupNotify=true
+DBusActivatable=false

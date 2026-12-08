@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Regenerate doc/*.png from this machine's battery and UPower history.
+#
+# Renders on a private, headless Broadway display, so nothing shows up on your
+# screen and it works over SSH. Run inside the dev shell (direnv or nix develop).
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+display=:${BROADWAY_SCREENSHOT_DISPLAY:-17}
+runtime=$(mktemp -d)
+trap 'kill "$broadwayd" 2>/dev/null || true; rm -rf "$runtime"' EXIT
+
+XDG_RUNTIME_DIR=$runtime gtk4-broadwayd "$display" >/dev/null 2>&1 &
+broadwayd=$!
+sleep 0.5
+
+shoot() { # page, file, [history range]
+  # A config dir of its own, so the shot doesn't touch your settings, and a
+  # private session bus, so it doesn't hand off to a running copy of the app.
+  local config
+  config=$(mktemp -d)
+  XDG_RUNTIME_DIR=$runtime XDG_CONFIG_HOME=$config ADW_DISABLE_PORTAL=1 GTK_USE_PORTAL=0 GIO_USE_VFS=local \
+    GDK_BACKEND=broadway BROADWAY_DISPLAY=$display \
+    dbus-run-session -- python -m xps_battery --screenshot "$2" --page "$1" ${3:+--range "$3"}
+  rm -rf "$config"
+}
+
+mkdir -p doc
+shoot battery doc/battery.png
+shoot history doc/history.png week

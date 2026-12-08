@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xps-battery"
+dynamic = ["version"]
+description = "GTK4/libadwaita app for the Dell XPS battery charge mode and history"
+requires-python = ">=3.11"
+dependencies = ["PyGObject", "pycairo"]
+
+[project.scripts]
+xps-battery-gui = "xps_battery.app:main"
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning:gi.events"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]

@@ -1,0 +1,9 @@
+# direnv's cache of the flake's dev shell
+/.direnv
+
+# nix build's out-links
+/result*
+
+__pycache__/
+.pytest_cache/
+.ruff_cache/
