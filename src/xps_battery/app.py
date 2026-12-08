@@ -163,6 +163,8 @@ class Application(Adw.Application):
             version=ver,
             website="https://github.com/carlzulauf/xps-battery",
             comments="Dell XPS battery charge mode and charge history",
+            license_type=Gtk.License.GPL_3_0,
+            copyright="© 2026 Carl Zulauf",
         )
         about.present(self.window)
 

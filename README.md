@@ -240,3 +240,12 @@ data/                      desktop file, app icon, top bar icons
 nix/                       package.nix (app), cli.nix, module.nix
 tests/                     pytest suite, with a fake dell-laptop sysfs
 ```
+
+## License
+
+Copyright © 2026 Carl Zulauf
+
+xps-battery is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See [LICENSE](LICENSE).

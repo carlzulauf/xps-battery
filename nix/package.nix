@@ -18,6 +18,7 @@ python3Packages.buildPythonApplication {
     fileset = lib.fileset.unions [
       ../pyproject.toml
       ../VERSION
+      ../LICENSE
       ../src
       ../tests
       ../data
@@ -80,6 +81,7 @@ python3Packages.buildPythonApplication {
   meta = {
     description = "GTK4/libadwaita app for the Dell XPS battery charge mode and history";
     homepage = "https://github.com/carlzulauf/xps-battery";
+    license = lib.licenses.gpl3Plus;
     mainProgram = "xps-battery-gui";
     platforms = lib.platforms.linux;
   };
