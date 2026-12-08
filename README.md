@@ -40,11 +40,6 @@ Without the udev rule the app can show everything but can't change the mode:
 a banner says so and the mode rows are greyed out. Install the NixOS module
 (below) to make changes.
 
-> The repository is private for now. Nix's `github:` fetcher needs a token for
-> private repos, so either set `access-tokens = github.com=<token>` in
-> `nix.conf`, or use `git+ssh://git@github.com/carlzulauf/xps-battery` in
-> place of `github:carlzulauf/xps-battery` everywhere in this README.
-
 ## Install on NixOS
 
 Add the flake as an input to your system flake:
