@@ -72,11 +72,7 @@ class BatteryPage(Adw.Bin):
         page.add(status)
 
         # mode
-        modes = Adw.PreferencesGroup(
-            title="Charge Mode",
-            description="Set in the Dell firmware, so it applies while the laptop is "
-                        "off or asleep too.",
-        )
+        modes = Adw.PreferencesGroup(title="Charge Mode")
         self.mode_checks: dict[str, Gtk.CheckButton] = {}
         self.mode_rows: dict[str, Adw.ActionRow] = {}
         group = None
@@ -96,11 +92,7 @@ class BatteryPage(Adw.Bin):
         page.add(modes)
 
         # custom limits
-        custom = Adw.PreferencesGroup(
-            title="Custom Limits",
-            description=f"Custom mode starts charging below the start level and stops "
-                        f"at the end level, at least {GAP}% apart.",
-        )
+        custom = Adw.PreferencesGroup(title="Custom Limits")
         self.apply_button = Gtk.Button(
             label="Apply", valign=Gtk.Align.CENTER, css_classes=["suggested-action"])
         self.apply_button.connect("clicked", self._on_apply)
@@ -283,17 +275,12 @@ class HistoryPage(Adw.Bin):
                     self.charge_power_row, self.levels_row):
             summary.add(row)
 
-        self.note = Gtk.Label(
-            label="History comes from UPower, which keeps about a week of it.",
-            css_classes=["dim-label", "caption"], wrap=True, xalign=0)
-
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
         for side in ("top", "bottom", "start", "end"):
             getattr(box, f"set_margin_{side}")(24 if side in ("top", "bottom") else 12)
         box.append(top)
         box.append(frame)
         box.append(summary)
-        box.append(self.note)
 
         clamp = Adw.Clamp(maximum_size=960, child=box)
         self.set_child(Gtk.ScrolledWindow(
